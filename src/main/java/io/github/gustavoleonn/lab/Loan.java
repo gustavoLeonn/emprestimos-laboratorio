@@ -1,6 +1,7 @@
 package io.github.gustavoleonn.lab;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -39,7 +40,7 @@ class Loan {
     Loan(Equipment equipment, String borrower) {
         this.equipment = equipment;
         this.borrower = borrower;
-        this.borrowedAt = Instant.now();
+        this.borrowedAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
     }
 
     boolean isReturned() {
@@ -47,7 +48,7 @@ class Loan {
     }
 
     void registerReturn() {
-        returnedAt = Instant.now();
+        returnedAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
     }
 
     LoanView view() {

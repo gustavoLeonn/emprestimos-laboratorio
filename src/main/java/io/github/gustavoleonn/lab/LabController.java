@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api")
@@ -72,6 +73,11 @@ class LabController {
     ProblemDetail validationError(MethodArgumentNotValidException exception) {
         String detail = exception.getBindingResult().getFieldErrors().getFirst().getDefaultMessage();
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    ProblemDetail domainError(ResponseStatusException exception) {
+        return ProblemDetail.forStatusAndDetail(exception.getStatusCode(), exception.getReason());
     }
 
     record EquipmentInput(

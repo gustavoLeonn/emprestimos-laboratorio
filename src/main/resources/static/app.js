@@ -21,7 +21,9 @@ async function api(path, body) {
     const response = await fetch('/api' + path, request);
     if (!response.ok) {
         const problem = await response.json().catch(() => ({}));
-        throw new Error(problem.detail || 'Não foi possível concluir. Tente novamente.');
+        const error = new Error(problem.detail || 'Não foi possível concluir. Tente novamente.');
+        error.status = response.status;
+        throw error;
     }
     return response.json();
 }
@@ -158,6 +160,7 @@ function handleForm(dialog, save, successText) {
             await refresh();
         } catch (error) {
             errorMessage.textContent = error.message;
+            if (error.status === 409) await refresh();
         } finally {
             submit.disabled = false;
             for (const button of form.querySelectorAll('.close, .cancel')) button.disabled = false;

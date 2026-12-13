@@ -42,6 +42,8 @@ describe('Empréstimos no Lab Aberto', () => {
       cy.contains('button', 'Confirmar empréstimo').click();
       cy.get('#loan-dialog').should('be.visible').find('[role="alert"]')
         .should('contain.text', 'Este equipamento já está emprestado.');
+      cy.get('#loan-dialog').contains('button', 'Cancelar').click();
+      cy.get('[data-code="' + code + '"]').should('contain.text', 'Equipe Norte');
     });
   });
 });
