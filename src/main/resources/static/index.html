@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5ef">
+    <title>Lab Aberto · Empréstimos</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" type="module"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="shell masthead-inner">
+            <a class="brand" href="/" aria-label="Lab Aberto, início">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                Lab Aberto
+            </a>
+            <nav aria-label="Navegação principal">
+                <a href="#inventario">Inventário</a>
+                <a href="#historico">Histórico</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell">
+        <div class="intro">
+            <div>
+                <h1>Empréstimos<br>de laboratório<span>.</span></h1>
+                <p>Acompanhe o inventário e registre retiradas e devoluções.</p>
+            </div>
+            <button class="button primary" id="open-equipment" type="button">
+                <span aria-hidden="true">+</span> Cadastrar equipamento
+            </button>
+        </div>
+
+        <dl class="metrics" aria-label="Resumo do inventário">
+            <div class="metric"><dt>Total de equipamentos</dt><dd id="total">–</dd></div>
+            <div class="metric"><dt><i class="dot available"></i> Disponíveis</dt><dd id="available">–</dd></div>
+            <div class="metric metric-loans"><dt><i class="dot lent"></i> Emprestados</dt><dd id="lent">–</dd></div>
+        </dl>
+
+        <div id="load-error" class="load-error" hidden>
+            <span role="alert">Não foi possível atualizar o inventário.</span>
+            <button id="retry" type="button" class="button secondary">Tentar novamente</button>
+        </div>
+        <p id="notice" class="notice" role="status"></p>
+
+        <div class="workspace">
+            <section class="panel inventory" id="inventario" aria-labelledby="inventory-title">
+                <div class="panel-heading">
+                    <h2 id="inventory-title">Inventário</h2>
+                    <label class="search">
+                        <span class="sr-only">Buscar por nome ou código</span>
+                        <input id="search" type="search" placeholder="Buscar por nome ou código">
+                    </label>
+                </div>
+                <fieldset class="filters">
+                    <legend class="sr-only">Filtrar por situação</legend>
+                    <label><input type="radio" name="status" value="all" checked><span>Todos</span></label>
+                    <label><input type="radio" name="status" value="available"><span>Disponíveis</span></label>
+                    <label><input type="radio" name="status" value="lent"><span>Emprestados</span></label>
+                </fieldset>
+                <p class="empty" id="inventory-empty">Carregando equipamentos…</p>
+                <ul class="equipment-list" id="equipment-list" aria-label="Equipamentos"></ul>
+            </section>
+
+            <section class="panel history" id="historico" aria-labelledby="history-title">
+                <div class="panel-heading">
+                    <h2 id="history-title">Histórico</h2>
+                </div>
+                <p class="empty" id="history-empty">Carregando movimentações…</p>
+                <ol class="history-list" id="history-list" aria-label="Empréstimos recentes"></ol>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="equipment-dialog" aria-labelledby="equipment-dialog-title">
+        <form id="equipment-form">
+            <div class="dialog-heading">
+                <h2 id="equipment-dialog-title">Cadastrar equipamento</h2>
+                <button class="close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <label for="name">Nome do equipamento</label>
+            <input id="name" name="name" required maxlength="100" placeholder="Ex.: Multímetro digital">
+            <label for="code">Código patrimonial</label>
+            <input id="code" name="code" required minlength="2" maxlength="24"
+                   pattern="[a-zA-Z0-9][a-zA-Z0-9\-]{1,23}" placeholder="Ex.: MED-12"
+                   aria-describedby="code-hint" autocapitalize="characters" spellcheck="false">
+            <p class="hint" id="code-hint">Use de 2 a 24 letras, números ou hífens. Comece com letra ou número.</p>
+            <p class="form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="button secondary cancel" type="button">Cancelar</button>
+                <button class="button primary" type="submit">Salvar equipamento</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="loan-dialog" aria-labelledby="loan-dialog-title">
+        <form id="loan-form">
+            <div class="dialog-heading">
+                <h2 id="loan-dialog-title">Registrar empréstimo</h2>
+                <button class="close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <p class="selected-equipment"></p>
+            <label for="borrower">Responsável</label>
+            <input id="borrower" name="borrower" required maxlength="80" placeholder="Ex.: Equipe Atlas">
+            <p class="form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="button secondary cancel" type="button">Cancelar</button>
+                <button class="button primary" type="submit">Confirmar empréstimo</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="return-dialog" aria-labelledby="return-dialog-title">
+        <form id="return-form">
+            <div class="dialog-heading">
+                <h2 id="return-dialog-title">Registrar devolução</h2>
+                <button class="close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <p class="selected-equipment"></p>
+            <p>O equipamento ficará disponível para um novo empréstimo.</p>
+            <p class="form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="button secondary cancel" type="button" autofocus>Cancelar</button>
+                <button class="button primary" type="submit">Confirmar devolução</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
