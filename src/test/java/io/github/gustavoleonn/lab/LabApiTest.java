@@ -75,7 +75,7 @@ class LabApiTest {
         var duplicate = send(post("/api/equipamentos", Map.of("code", " " + code.toLowerCase(Locale.ROOT) + " ",
                 "name", "Osciloscópio de teste")));
         assertThat(duplicate.statusCode()).isEqualTo(409);
-        assertThat(body(duplicate).path("detail").asText()).contains("mesmo código");
+        assertThat(body(duplicate).path("detail").asText()).isEqualTo("Já existe um equipamento com esse código.");
     }
 
     @Test
