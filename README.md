@@ -4,7 +4,7 @@
 
 Aplicação em Java para cadastrar equipamentos, emprestá-los a um responsável e registrar a devolução. O inventário mostra a disponibilidade de cada item e o histórico registra retiradas e devoluções.
 
-**Java 21 · Spring Boot · Spring Data JPA · H2 · JUnit 5 · Cypress**
+**Java 21 · Spring Boot · Spring Data JPA · H2 · JUnit 6 · Cypress**
 
 ## Demonstração
 
